@@ -1,0 +1,267 @@
+[
+  {
+    "id": "GRV-5958",
+    "tokenHash": null,
+    "trackingToken": null,
+    "submittedBy": "about.itsankur@gmail.com",
+    "isAnonymous": false,
+    "studentName": "Ankur",
+    "studentId": "2300320130049",
+    "title": "Electric fault",
+    "text": "short circuit near raman block",
+    "department": "Safety & Security",
+    "urgency": "Critical",
+    "score": 0.906,
+    "status": "Open",
+    "createdAt": 1796742604719,
+    "deadline": 1796749804719,
+    "explanation": {
+      "sentiment_score_S": 0.681,
+      "keyword_severity_K": 1,
+      "context_risk_C": 0.9,
+      "matched_keywords": [
+        {
+          "phrase": "short circuit",
+          "weight": 1
+        }
+      ],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 8:40:04 PM",
+        "note": "Complaint analyzed (U=0.906) and routed to Safety & Security."
+      }
+    ]
+  },
+  {
+    "id": "GRV-9205",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Ankit Saini",
+    "studentId": "2300320130047",
+    "title": "Smart Board Problem",
+    "text": "The smart board is not working in the classroom RJ-205",
+    "department": "IT",
+    "urgency": "Low",
+    "score": 0.135,
+    "status": "Open",
+    "createdAt": 1796741789857,
+    "deadline": 1797000989857,
+    "explanation": {
+      "sentiment_score_S": 0,
+      "keyword_severity_K": 0,
+      "context_risk_C": 0.45,
+      "matched_keywords": [],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 8:26:29 PM",
+        "note": "Complaint analyzed (U=0.135) and routed to IT."
+      }
+    ]
+  },
+  {
+    "id": "GRV-6346",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Ankur",
+    "studentId": "2300320130049",
+    "title": "Short circuit near server room",
+    "text": "Short circuit in raman block",
+    "department": "Safety & Security",
+    "urgency": "Critical",
+    "score": 0.858,
+    "status": "Escalated",
+    "createdAt": 1796711723067,
+    "deadline": 1796718923067,
+    "explanation": {
+      "sentiment_score_S": 0.44,
+      "keyword_severity_K": 1,
+      "context_risk_C": 0.9,
+      "matched_keywords": [
+        {
+          "phrase": "short circuit",
+          "weight": 1
+        },
+        {
+          "phrase": "short circuit",
+          "weight": 1
+        }
+      ],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 12:05:23 PM",
+        "note": "Complaint analyzed (U=0.858) and routed to Safety & Security."
+      },
+      {
+        "time": "12/8/2026, 8:24:14 PM",
+        "note": "TTR SLA (2h) breached. Auto-escalated to Super Admin."
+      }
+    ]
+  },
+  {
+    "id": "GRV-4412",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Ankur",
+    "studentId": "2300320130049",
+    "title": "Electric fault",
+    "text": "short circuit in raman block",
+    "department": "Safety & Security",
+    "urgency": "Critical",
+    "score": 0.906,
+    "status": "Escalated",
+    "createdAt": 1796711330332,
+    "deadline": 1796718530332,
+    "explanation": {
+      "sentiment_score_S": 0.681,
+      "keyword_severity_K": 1,
+      "context_risk_C": 0.9,
+      "matched_keywords": [
+        {
+          "phrase": "short circuit",
+          "weight": 1
+        }
+      ],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 11:58:50 AM",
+        "note": "Complaint analyzed (U=0.906) and routed to Safety & Security."
+      },
+      {
+        "time": "12/8/2026, 8:24:14 PM",
+        "note": "TTR SLA (2h) breached. Auto-escalated to Super Admin."
+      }
+    ]
+  },
+  {
+    "id": "GRV-3206",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Ankur",
+    "studentId": "2300320130049",
+    "title": "Issue of books in library",
+    "text": "Issue of books in library",
+    "department": "Maintenance",
+    "urgency": "Low",
+    "score": 0.135,
+    "status": "Open",
+    "createdAt": 1796711112062,
+    "deadline": 1796970312062,
+    "explanation": {
+      "sentiment_score_S": 0,
+      "keyword_severity_K": 0,
+      "context_risk_C": 0.45,
+      "matched_keywords": [],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 11:55:12 AM",
+        "note": "Complaint analyzed (U=0.135) and routed to IT."
+      },
+      {
+        "time": "12/8/2026, 11:56:36 AM",
+        "note": "Super Admin reassigned department to Maintenance."
+      }
+    ]
+  },
+  {
+    "id": "GRV-6442",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Ankur",
+    "studentId": "2300320130049",
+    "title": "Board problem",
+    "text": "Smart board not working in classroom",
+    "department": "IT",
+    "urgency": "Low",
+    "score": 0.135,
+    "status": "Open",
+    "createdAt": 1796668499908,
+    "deadline": 1796927699908,
+    "explanation": {
+      "sentiment_score_S": 0,
+      "keyword_severity_K": 0,
+      "context_risk_C": 0.45,
+      "matched_keywords": [],
+      "formula_weights": {
+        "w_s": 0.2,
+        "w_k": 0.5,
+        "w_c": 0.3
+      }
+    },
+    "audit": [
+      {
+        "time": "12/8/2026, 12:04:59 AM",
+        "note": "Complaint analyzed (U=0.135) and routed to IT."
+      }
+    ]
+  },
+  {
+    "id": "GRV-1042",
+    "tokenHash": null,
+    "isAnonymous": false,
+    "studentName": "Rohan Verma",
+    "studentId": "2200320130088",
+    "title": "Sparking in Block B electrical panel",
+    "text": "There is a short circuit and sparking near the second floor chemistry lab.",
+    "department": "Safety & Security",
+    "urgency": "Critical",
+    "score": 0.84,
+    "status": "Escalated",
+    "createdAt": 1796657628044,
+    "deadline": 1796664828044,
+    "explanation": {
+      "sentiment_score_S": 0.35,
+      "keyword_severity_K": 1,
+      "context_risk_C": 0.9,
+      "matched_keywords": [
+        {
+          "phrase": "short circuit",
+          "weight": 1
+        },
+        {
+          "phrase": "sparking",
+          "weight": 0.95
+        }
+      ]
+    },
+    "audit": [
+      {
+        "time": "12/7/2026, 9:03:48 PM",
+        "note": "Complaint lodged & auto-routed to Safety & Security."
+      },
+      {
+        "time": "12/8/2026, 12:04:48 AM",
+        "note": "TTR SLA (2h) breached. Auto-escalated to Super Admin."
+      }
+    ]
+  }
+]

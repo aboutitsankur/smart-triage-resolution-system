@@ -1,0 +1,47 @@
+[
+  {
+    "id": "USR-01",
+    "name": "Super Admin",
+    "rollId": "ADMIN-001",
+    "email": "admin@college.edu",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "department": "ALL"
+  },
+  {
+    "id": "USR-02",
+    "name": "Safety Officer",
+    "rollId": "ADMIN-002",
+    "email": "safety@college.edu",
+    "password": "9a72c3f322b7c34eef4c4558f6114664956bbcd448da5fa4377185a188b6a4ce",
+    "role": "admin",
+    "department": "Safety & Security"
+  },
+  {
+    "id": "USR-03",
+    "name": "IT Head",
+    "rollId": "ADMIN-003",
+    "email": "it@college.edu",
+    "password": "37a3406d73c0f39e73a19006e2c687863760a65f10d97147d490852280a4b621",
+    "role": "admin",
+    "department": "IT"
+  },
+  {
+    "id": "USR-7451",
+    "name": "Ankur",
+    "rollId": "2300320130049",
+    "email": "about.itsankur@gmail.com",
+    "password": "bf5a58f0b6b62eb809d2d93239f6465639f0102ddfa6c864ea539053ef1f07ea",
+    "role": "student",
+    "department": null
+  },
+  {
+    "id": "USR-2408",
+    "name": "Ankit Saini",
+    "rollId": "2300320130047",
+    "email": "ankitsaini47@gmail.com",
+    "password": "2e8ba1d846f0b62cf06eade82f8a4298ef6faa2f9982f1d6d1ebc2f429f87cab",
+    "role": "student",
+    "department": null
+  }
+]

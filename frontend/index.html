@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Triage | Grievance Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>SmartTriage</h1>
+      <small>Institutional Grievance System</small>
+    </div>
+
+    <nav id="nav-tabs" class="tabs hidden">
+      <button class="tab-btn active" data-tab="submit">Submit Grievance</button>
+      <button id="my-complaints-btn" class="tab-btn" data-tab="my-list">
+        My Complaints <span id="my-count" class="neutral-pill">0</span>
+      </button>
+      <button class="tab-btn" data-tab="track">Track by ID</button>
+      <button id="admin-tab-btn" class="tab-btn hidden" data-tab="admin">
+        Admin Queue <span id="critical-count" class="pill">0</span>
+      </button>
+    </nav>
+
+    <div id="user-controls" class="user-bar hidden">
+      <span id="user-badge" class="user-chip">Student</span>
+      <button id="logout-btn" class="ghost-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth-section" class="card auth-card">
+      <div class="auth-switch">
+        <button id="show-login-btn" class="auth-tab active">Login</button>
+        <button id="show-register-btn" class="auth-tab">Student Registration</button>
+      </div>
+
+      <form id="login-form">
+        <h2>Sign In</h2>
+        <p class="subtext">Access your student grievance portal or department admin dashboard.</p>
+
+        <div class="field">
+          <label for="login-email">Institutional Email</label>
+          <input type="email" id="login-email" placeholder="e.g. student@college.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required />
+        </div>
+
+        <button type="submit" class="primary-btn full-width">Login</button>
+
+        <div class="demo-box">
+          <strong>Demo Admin Credentials:</strong><br />
+          Super Admin: <code>admin@college.edu</code> / <code>admin123</code><br />
+          Safety Admin: <code>safety@college.edu</code> / <code>safety123</code>
+        </div>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h2>Create Student Account</h2>
+        <p class="subtext">Register with your college credentials to lodge and track complaints.</p>
+
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Chirag Prakash" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-roll">Roll / Enrollment Number</label>
+          <input type="text" id="reg-roll" placeholder="e.g. 2200320130045" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-email">College Email</label>
+          <input type="email" id="reg-email" placeholder="e.g. chirag@college.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" minlength="4" placeholder="Create password" required />
+        </div>
+
+        <button type="submit" class="primary-btn full-width">Register & Continue</button>
+      </form>
+    </section>
+
+    <div id="app-views" class="hidden">
+      <section id="submit" class="tab-panel active">
+        <div class="card form-card">
+          <h2>Lodge a Complaint</h2>
+          <p class="subtext">Our NLP engine automatically routes your issue and assigns resolution priority.</p>
+
+          <form id="grievance-form">
+            <div class="row">
+              <div class="field">
+                <label for="student-name">Full Name</label>
+                <input type="text" id="student-name" readonly />
+              </div>
+              <div class="field">
+                <label for="student-id">Roll / ID Number</label>
+                <input type="text" id="student-id" readonly />
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch">
+                <input type="checkbox" id="anon-toggle" />
+                <span class="slider"></span>
+              </label>
+              <span>Submit Anonymously (hides identity from admins & generates encrypted token)</span>
+            </div>
+
+            <div class="field">
+              <label for="complaint-title">Subject</label>
+              <input type="text" id="complaint-title" placeholder="Brief summary of the issue" required />
+            </div>
+
+            <div class="field">
+              <label for="complaint-text">Complaint Details</label>
+              <textarea id="complaint-text" rows="5" placeholder="Describe what happened, location, and any safety concerns..." required></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="primary-btn">Analyze & Submit</button>
+          </form>
+
+          <div id="receipt-box" class="receipt hidden">
+            <div class="receipt-header">
+              <h3>Grievance Registered</h3>
+              <span id="res-urgency" class="badge">Medium</span>
+            </div>
+            <div class="receipt-grid">
+              <div>
+                <span class="label">Tracking ID / Token</span>
+                <strong id="res-id" class="mono">GRV-0000</strong>
+              </div>
+              <div>
+                <span class="label">Routed Department</span>
+                <strong id="res-dept">IT</strong>
+              </div>
+              <div>
+                <span class="label">Target Resolution (TTR)</span>
+                <strong id="res-ttr">24 Hours</strong>
+              </div>
+              <div>
+                <span class="label">Urgency Score (U)</span>
+                <strong id="res-score">0.45</strong>
+              </div>
+            </div>
+            <p class="hint">You can view this complaint anytime under the <strong>My Complaints</strong> tab.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="my-list" class="tab-panel">
+        <div class="admin-header">
+          <div>
+            <h2>My Registered Complaints</h2>
+            <p class="subtext">All grievances lodged from your account along with live status and SLA timers.</p>
+          </div>
+          <button id="refresh-my-btn" class="ghost-btn">Refresh Status</button>
+        </div>
+
+        <div id="my-tickets-container" class="ticket-list"></div>
+      </section>
+
+      <section id="track" class="tab-panel">
+        <div class="card track-card">
+          <h2>Track by Case ID or Token</h2>
+          <p class="subtext">Search any specific grievance using its Case ID or secret Anonymous Token.</p>
+
+          <form id="track-form" class="search-bar">
+            <input type="text" id="track-input" placeholder="Enter Case ID (e.g. GRV-1042) or ANON-XXXXXXXX" required />
+            <button type="submit" class="primary-btn">Search</button>
+          </form>
+
+          <div id="track-result" class="track-result hidden"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="tab-panel">
+        <div class="admin-header">
+          <div>
+            <h2 id="admin-heading">Department Triage Queue</h2>
+            <p class="subtext">Sorted by urgency severity and SLA deadlines.</p>
+          </div>
+          <div class="filters">
+            <select id="filter-dept">
+              <option value="ALL">All Departments</option>
+              <option value="Safety & Security">Safety & Security</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="IT">IT</option>
+              <option value="Administration">Administration</option>
+              <option value="Finance">Finance</option>
+            </select>
+            <select id="filter-urgency">
+              <option value="ALL">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-box">
+            <span>Total Active</span>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-box critical-border">
+            <span>Critical</span>
+            <strong id="stat-critical">0</strong>
+          </div>
+          <div class="stat-box high-border">
+            <span>High Priority</span>
+            <strong id="stat-high">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Escalated (SLA Breached)</span>
+            <strong id="stat-escalated">0</strong>
+          </div>
+        </div>
+
+        <div id="ticket-list" class="ticket-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="explain-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-top">
+        <h3 id="modal-title">Urgency Fusion Breakdown</h3>
+        <button id="close-modal" class="close-btn">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

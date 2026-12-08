@@ -1,0 +1,53 @@
+{
+  "weights": {
+    "w_s": 0.2,
+    "w_k": 0.5,
+    "w_c": 0.3
+  },
+  "thresholds": {
+    "critical": 0.72,
+    "high": 0.48,
+    "medium": 0.25
+  },
+  "department_risk": {
+    "Safety & Security": 0.9,
+    "Maintenance": 0.55,
+    "IT": 0.45,
+    "Administration": 0.3,
+    "Finance": 0.25
+  },
+  "keywords": {
+    "short circuit": 1.0,
+    "fire": 1.0,
+    "smoke": 0.95,
+    "sparking": 0.95,
+    "harassment": 1.0,
+    "ragging": 1.0,
+    "threat": 0.95,
+    "assault": 1.0,
+    "unsafe": 0.85,
+    "gas leak": 1.0,
+    "electric shock": 1.0,
+    "medical emergency": 1.0,
+    "collapsed": 0.95,
+    "server down": 0.75,
+    "network outage": 0.65,
+    "water leakage": 0.6,
+    "no water": 0.55,
+    "power cut": 0.65,
+    "wifi not working": 0.4,
+    "projector": 0.25,
+    "broken chair": 0.2,
+    "certificate": 0.2,
+    "fee receipt": 0.25,
+    "scholarship": 0.3
+  },
+  "negations": [
+    "no",
+    "not",
+    "never",
+    "neither",
+    "nor",
+    "false"
+  ]
+}
